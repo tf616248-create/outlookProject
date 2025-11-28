@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>שליחת קורות חיים</title>
+  <style>
+    body { font-family: Arial; background-color:#f3f4f6; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+    .form-container { background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width:100%; max-width:500px; }
+    h2 { text-align:center; margin-bottom:20px; color:#333; }
+    label { display:block; margin-top:15px; margin-bottom:5px; font-weight:bold; }
+    input[type="text"], textarea, input[type="file"] { width:100%; padding:10px; border-radius:6px; border:1px solid #ccc; font-size:14px; box-sizing:border-box; }
+    textarea { resize:vertical; height:120px; }
+    .recipients { font-size:14px; color:#555; margin-top:5px; }
+    button { margin-top:20px; width:100%; padding:12px; border:none; border-radius:8px; background-color:#4f46e5; color:white; font-size:16px; cursor:pointer; transition: background-color 0.3s; }
+    button:hover { background-color:#4338ca; }
+    .status { margin-top:15px; padding:10px; border-radius:6px; font-weight:bold; display:none; }
+    .status.success { background-color:#d1fae5; color:#065f46; }
+    .status.error { background-color:#fee2e2; color:#991b1b; }
+  </style>
+</head>
+<body>
+<div class="form-container">
+  <h2>שליחת קורות חיים</h2>
+  <form id="resumeForm">
+    <label for="subject">נושא</label>
+    <input type="text" id="subject" name="subject" placeholder="משרה מעולה בהייטק" required>
+    <label for="recipients">נמענים</label>
+    <input type="text" id="recipients" name="recipients" placeholder="hr@company1.com, jobs@company2.com" required>
+    <div class="recipients">הזן כתובות מופרדות בפסיק</div>
+    <label for="body">גוף ההודעה</label>
+    <textarea id="body" name="body" placeholder="שלום, מצורף קורות חיים של מועמד מצוין..." required></textarea>
+    <label for="file">קובץ קורות חיים (PDF)</label>
+    <input type="file" id="file" name="file" accept=".pdf" required>
+    <button type="submit">שלח</button>
+    <div id="status" class="status"></div>
+  </form>
+</div>
+<script src="resume.js"></script>
+</body>
+</html>
